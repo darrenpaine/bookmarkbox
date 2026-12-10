@@ -7,7 +7,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /bookmarkbox ./cmd/web
 
 # The sqlite package provides the backup command, and BusyBox wget the health check.
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache sqlite \
     && addgroup -S -g 10001 bookmarkbox \
     && adduser -S -D -H -u 10001 -G bookmarkbox bookmarkbox \
